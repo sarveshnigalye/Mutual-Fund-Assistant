@@ -1,5 +1,5 @@
 # Phase 7 — Daily data refresh.
-# Rebuilds the knowledge base from the live Groww pages every day at 10:00 IST:
+# Rebuilds the knowledge base from the live Groww pages twice daily (23:23 IST & 06:47 IST):
 #   scrape → normalize → clean → chunk → embed → store (staging) → validate → publish
 # and force-pushes the validated index as a single commit to the orphan `data-snapshot` branch.
 # A failure at any stage stops before publishing, so the previous snapshot stays live.
@@ -10,8 +10,12 @@ name: Daily data refresh
 
 on:
   schedule:
-    - cron: "30 4 * * *" # 04:30 UTC = 10:00 IST (no DST). GitHub may start it 5–30 min late.
+    # Off-peak prime/odd minutes avoid GitHub's :00/:30 global cron queue (30 4 previously delayed 8–10.5 h).
+    - cron: "53 17 * * *" # 17:53 UTC = 23:23 IST (captures same-evening weekday AMFI/Groww NAV updates)
+    - cron: "17 1 * * *"  # 01:17 UTC = 06:47 IST (early-morning refresh & backup before daytime IST traffic)
   workflow_dispatch: {}
+  repository_dispatch:
+    types: [refresh-data]
 
 permissions:
   contents: write # push the data-snapshot branch

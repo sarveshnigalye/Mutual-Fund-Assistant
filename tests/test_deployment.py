@@ -280,6 +280,21 @@ def test_launcher_startup_sync_is_never_fatal(monkeypatch):
     start.startup_sync()  # must not raise
 
 
+def test_legacy_ingest_shim_runs_startup_sync(app_host, monkeypatch):
+    import backend.app.scripts.ingest_data as shim
+
+    monkeypatch.setattr(settings, "snapshot_repo", "owner/repo")
+    called = []
+    monkeypatch.setattr(
+        sync,
+        "sync_configured",
+        lambda force=False: called.append(force) or sync.SyncResult("up_to_date", "ok"),
+    )
+    monkeypatch.chdir(ROOT)
+    assert shim.main() == 0
+    assert called == [False]
+
+
 def test_app_imports_without_selenium():
     code = "import sys; sys.modules['selenium'] = None; import app.main; print('ok')"
     proc = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, timeout=300)
