@@ -1,0 +1,123 @@
+{
+  "total_chunks": 183,
+  "total_schemes": 5,
+  "schemes": [
+    "HDFC Large Cap / Top 100 Fund",
+    "HDFC Mid-Cap Opportunities Fund",
+    "HDFC Multi Cap Fund",
+    "HDFC Silver ETF Fund of Fund (FoF)",
+    "HDFC Small Cap Fund"
+  ],
+  "source_urls": [
+    "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth",
+    "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+    "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth"
+  ],
+  "scrape_date": "2026-12-12",
+  "embedding_type": "tfidf_bm25_hybrid",
+  "corpus_path": "data/vectorstore/corpus.json",
+  "chunks_per_scheme": {
+    "hdfc-large-cap": 35,
+    "hdfc-mid-cap": 37,
+    "hdfc-multi-cap": 40,
+    "hdfc-silver-etf-fof": 32,
+    "hdfc-small-cap": 39
+  },
+  "vocab_size": 4174,
+  "chroma": {
+    "path": "data/chroma",
+    "collection": "mf_faq_corpus",
+    "count": 183,
+    "upserted": 183,
+    "deleted": 0,
+    "reset": 0
+  },
+  "generated_at": "2026-12-12T14:29:19+05:30",
+  "run_id": "48955022583",
+  "git_sha": "392578800bf42bb87fa453303dd6b3503857920a",
+  "staging": false,
+  "vector_db_provider": "chromadb",
+  "page_hashes": {
+    "hdfc-mid-cap": {
+      "page_sha256": "effaf53201a19bc355a6173f306c77462b0dce7251a07032a126bc6eb619b029",
+      "content_sha256": "1fec9bd7a37c052b48698cfc8d560d6de842eecbb3006b990dfdaeebb94aee53"
+    },
+    "hdfc-small-cap": {
+      "page_sha256": "099a3b64fa1532bfbcb41f1f52fa9eb8b6b99c8be802bc63b0a83869b1a77877",
+      "content_sha256": "db64d3f332c2da99741cd1b5354a6131374cf1eefba32981fb2abc78cd14b6c6"
+    },
+    "hdfc-large-cap": {
+      "page_sha256": "e2ab21efde75e6e4b5f118e2f09a7abde8d57f12e59d91e943d8be56e5426816",
+      "content_sha256": "989b78ee183935ceb84ed2de9ebcad94c4e0e08c2d08e1f37e31983314604c10"
+    },
+    "hdfc-silver-etf-fof": {
+      "page_sha256": "22644680246f2428d550cb04083bce57fd23d0ed685aa7eb0db02e5770369cb3",
+      "content_sha256": "bcff6443dfa302d6e46843740f211acd3421cfe4337d078719638c649288d9fa"
+    },
+    "hdfc-multi-cap": {
+      "page_sha256": "57fc4a83283c98cc8604c4c9b76764e0dd978a1afaa219090523ef3afc56d271",
+      "content_sha256": "a91a0c821bcf1e317abb9ff4bc931f8c144925326371526140b18599ca60273a"
+    }
+  },
+  "failures": [],
+  "core_facts": {
+    "hdfc-large-cap": {
+      "expense_ratio": "0.81%",
+      "exit_load": "1% if redeemed within 1 year",
+      "min_sip": "100",
+      "benchmark": "NIFTY 100 Total Return Index",
+      "riskometer": "Very High",
+      "aum": "41,863.23 Cr"
+    },
+    "hdfc-mid-cap": {
+      "expense_ratio": "0.59%",
+      "exit_load": "1% if redeemed within 1 year",
+      "min_sip": "100",
+      "benchmark": "NIFTY Midcap 150 Total Return Index",
+      "riskometer": "Very High",
+      "aum": "1,09,847.79 Cr"
+    },
+    "hdfc-multi-cap": {
+      "expense_ratio": "0.70%",
+      "exit_load": "1% if redeemed within 1 year",
+      "min_sip": "100",
+      "benchmark": "Nifty 500 Multicap 50:25:25 Total Return Index",
+      "riskometer": "Very High",
+      "aum": "21,151.56 Cr"
+    },
+    "hdfc-silver-etf-fof": {
+      "expense_ratio": "0.18%",
+      "exit_load": "1% if redeemed within 15 days",
+      "min_sip": "100",
+      "benchmark": "Domestic Price of Silver",
+      "riskometer": "Very High",
+      "aum": "3,222.10 Cr"
+    },
+    "hdfc-small-cap": {
+      "expense_ratio": "0.64%",
+      "exit_load": "1% if redeemed within 1 year",
+      "min_sip": "100",
+      "benchmark": "BSE 250 SmallCap Total Return Index",
+      "riskometer": "Very High",
+      "aum": "40,825.89 Cr"
+    }
+  },
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "rank-bm25": "0.2.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "joblib": "1.6.0"
+  },
+  "stage_timings": {
+    "scrape": 66.842,
+    "normalize": 0.086,
+    "clean": 0.069,
+    "chunk": 0.004,
+    "embed": 0.057,
+    "store": 0.179
+  },
+  "promoted_at": "2026-12-12T14:29:26+05:30"
+}
